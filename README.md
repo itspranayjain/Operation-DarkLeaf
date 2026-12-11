@@ -2,8 +2,7 @@
 
 ### Digital Forensics & Incident Response (DFIR) Investigation
 
-🌐 **Live Demo:** https://itspranayjain.github.io/Operation-DarkLeaf/  
-💻 **GitHub:** https://github.com/itspranayjain/Operation-DarkLeaf
+🌐 **Live Demo:** https://itspranayjain.github.io/Operation-DarkLeaf/ 
 
 ## 📌 About
 
