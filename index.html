@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Operation DarkLeaf - Digital Forensics and Incident Response Investigation">
+<title>Operation DarkLeaf | DFIR Investigation</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--line:#25344b;--text:#e8eef8;--muted:#94a3b8;--green:#39d98a;--cyan:#54c8e8;--red:#ff657a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,Arial,sans-serif}
+header{padding:18px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080d18ed;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:800;letter-spacing:1px}.logo span{color:var(--green)}nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:13px}nav a:hover{color:var(--green)}
+main{max-width:1120px;margin:auto;padding:45px 24px}.hero{padding:65px 0 45px}.eyebrow{color:var(--green);letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:15px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:720px;font-size:17px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:var(--cyan);font-size:12px;margin:5px 5px 0 0}
+section{margin:55px 0;scroll-margin-top:90px}.section-title{font-size:25px;margin-bottom:8px}.sub{color:var(--muted);margin-top:0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:28px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.stat strong{font-size:29px;color:var(--green);display:block}.stat span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}.card h3{margin:0 0 8px}.card p,.card li{color:var(--muted)}.card ul{padding-left:20px}.pill{font-size:11px;color:var(--green);border:1px solid #236447;padding:3px 8px;border-radius:20px}
+.timeline{border-left:2px solid var(--line);margin:25px 0 25px 9px;padding-left:24px}.event{position:relative;margin:0 0 25px}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green);left:-30px;top:7px}.event b{display:block}.event small{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--green);font-size:13px}td{color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gallery img{width:100%;display:block;cursor:zoom-in}.gallery figcaption{padding:12px;color:var(--muted);font-size:13px}
+.note{border-left:3px solid var(--cyan);padding:12px 17px;background:#101d2d;color:var(--muted);border-radius:5px}
+footer{border-top:1px solid var(--line);padding:28px;text-align:center;color:var(--muted);font-size:13px}
+a{color:var(--cyan)}@media(max-width:700px){nav{display:none}.hero{padding-top:35px}main{padding:25px 17px}table{font-size:12px}th,td{padding:9px}}
+</style>
+</head>
+<body>
+<header><div class="logo">OPERATION <span>DARKLEAF</span></div><nav><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#timeline">Timeline</a><a href="#mitre">MITRE</a><a href="#evidence">Evidence</a></nav></header>
+<main>
+<div class="hero">
+<div class="eyebrow">DIGITAL FORENSICS · INCIDENT RESPONSE</div>
+<h1>Operation <span>DarkLeaf</span></h1>
+<p>A forensic investigation into suspicious network activity, compromised authentication, privilege escalation, persistence mechanisms, and potential data staging within the BrightLeaf Organics environment.</p>
+<span class="tag">NETWORK FORENSICS</span><span class="tag">LOG ANALYSIS</span><span class="tag">DISK FORENSICS</span><span class="tag">THREAT CORRELATION</span>
+</div>
+<section id="overview">
+<h2 class="section-title">Investigation Overview</h2><p class="sub">A consolidated view of the investigation's key findings.</p>
+<div class="stats">
+<div class="card stat"><strong>3</strong><span>Open TCP services identified</span></div>
+<div class="card stat"><strong>10</strong><span>Failed authentication attempts</span></div>
+<div class="card stat"><strong>~20 sec</strong><span>Observed HTTP beacon interval</span></div>
+<div class="card stat"><strong>1</strong><span>Deleted staging artifact recovered</span></div>
+</div>
+<div class="note">Investigation conclusion: evidence supports unauthorized access, privilege escalation, scheduled-task persistence, and suspicious command-and-control communication. The supplied evidence does not independently prove successful data exfiltration.</div>
+</section>
+<section id="findings">
+<h2 class="section-title">Key Forensic Findings</h2><p class="sub">Findings are based on the supplied network capture, authentication logs, and disk image.</p>
+<div class="grid">
+<div class="card"><span class="pill">01 · NETWORK</span><h3>Exposed Services</h3><p>TCP ports 21 (FTP), 22 (SSH), and 445 (SMB) responded to the scan of 10.10.0.20. FTP traffic exposed credentials in plaintext.</p></div>
+<div class="card"><span class="pill">02 · AUTHENTICATION</span><h3>Compromised Account</h3><p>Authentication logs show repeated failures from 45.77.201.9, followed by a successful login for <b>backup_svc</b> from that address.</p></div>
+<div class="card"><span class="pill">03 · PRIVILEGE</span><h3>Root Escalation</h3><p>The backup_svc account executed sudo commands for a root shell and crontab editing.</p></div>
+<div class="card"><span class="pill">04 · PERSISTENCE</span><h3>Scheduled Task</h3><p>A root cron entry invoked a remote gate.php script and piped its output to a shell.</p></div>
+<div class="card"><span class="pill">05 · COMMAND & CONTROL</span><h3>Beaconing Activity</h3><p>HTTP requests from 10.10.0.12 to 45.77.201.9 targeted /gate.php?id=BL12 at approximately 20-second intervals.</p></div>
+<div class="card"><span class="pill">06 · DISK FORENSICS</span><h3>Deleted Staging File</h3><p>Recovered STAGING.TXT referenced backup_svc, an exfiltration target, and three files staged by the attacker.</p></div>
+</div>
+</section>
+<section id="timeline">
+<h2 class="section-title">Attack Timeline</h2><p class="sub">Reconstructed sequence from the available evidence. PCAP-relative times and log timestamps are not assumed to share a synchronized clock.</p>
+<div class="timeline">
+<div class="event"><small>NETWORK RECONNAISSANCE</small><b>10.10.0.50 scans 10.10.0.20</b><span>Open services include FTP, SSH, and SMB.</span></div>
+<div class="event"><small>CREDENTIAL EXPOSURE</small><b>FTP credentials transmitted in plaintext</b><span>backup_svc account credentials observed in the network capture.</span></div>
+<div class="event"><small>INITIAL ACCESS</small><b>Authentication failures and successful login</b><span>backup_svc login accepted from 45.77.201.9.</span></div>
+<div class="event"><small>PRIVILEGE ESCALATION</small><b>Root shell and crontab modification</b><span>sudo activity recorded in authentication logs.</span></div>
+<div class="event"><small>PERSISTENCE</small><b>Root cron executes remote script</b><span>curl request to gate.php piped to bash.</span></div>
+<div class="event"><small>COMMAND & CONTROL</small><b>Periodic HTTP beaconing observed</b><span>Requests to 45.77.201.9 at roughly 20-second intervals.</span></div>
+<div class="event"><small>DISK ARTIFACT</small><b>Deleted STAGING.TXT recovered</b><span>Artifact lists customers.csv, payroll_2026.xlsx, and vpn_keys.zip.</span></div>
+</div>
+</section>
+<section id="mitre">
+<h2 class="section-title">MITRE ATT&CK Mapping</h2><p class="sub">Tactic and technique mappings supported by the observed behavior.</p>
+<div class="card"><table><thead><tr><th>Technique</th><th>Name</th><th>Observed behavior</th></tr></thead><tbody>
+<tr><td>T1046</td><td>Network Service Discovery</td><td>TCP service scan</td></tr>
+<tr><td>T1110.001</td><td>Password Guessing</td><td>Multiple failed account attempts</td></tr>
+<tr><td>T1078</td><td>Valid Accounts</td><td>Successful backup_svc login</td></tr>
+<tr><td>T1548.003</td><td>Sudo and Sudo Caching</td><td>sudo root shell activity</td></tr>
+<tr><td>T1053.003</td><td>Cron</td><td>Root scheduled task persistence</td></tr>
+<tr><td>T1071.001</td><td>Web Protocols</td><td>HTTP command-and-control traffic</td></tr>
+</tbody></table></div>
+</section>
+<section id="risks">
+<h2 class="section-title">Risk Assessment</h2><p class="sub">Prioritized risks from the investigation.</p>
+<div class="card"><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Score</th></tr></thead><tbody>
+<tr><td>Plaintext FTP credentials</td><td>5</td><td>5</td><td>25 · Critical</td></tr>
+<tr><td>Account password guessing</td><td>4</td><td>4</td><td>16 · High</td></tr>
+<tr><td>Excessive sudo privileges</td><td>4</td><td>5</td><td>20 · Critical</td></tr>
+<tr><td>Root cron persistence</td><td>4</td><td>5</td><td>20 · Critical</td></tr>
+<tr><td>Suspicious C2 communication</td><td>4</td><td>5</td><td>20 · Critical</td></tr>
+<tr><td>Potential sensitive file exposure</td><td>3</td><td>5</td><td>15 · High</td></tr>
+</tbody></table></div>
+</section>
+<section id="evidence">
+<h2 class="section-title">Evidence Gallery</h2><p class="sub">Selected screenshots from the forensic investigation.</p>
+<div class="gallery">
+<figure><img src="public/assets/screenshots/phase1-open-ports.png" alt="Open ports evidence"><figcaption>Network scan — open TCP services</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase1-c2-beaconing.png" alt="C2 beaconing evidence"><figcaption>HTTP beaconing — periodic requests</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase1-base64-decoding.png" alt="Base64 decoding evidence"><figcaption>Decoded X-Update header</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase2-findings.png" alt="Authentication findings"><figcaption>Authentication and privilege findings</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase3-disk-hash.png" alt="Disk hash evidence"><figcaption>Disk image integrity verification</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase3-staging-content.png" alt="Recovered staging file"><figcaption>Recovered deleted staging artifact</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase4-evidence-correlation.png" alt="Evidence correlation"><figcaption>Cross-source evidence correlation</figcaption></figure>
+<figure><img src="public/assets/screenshots/phase4-mitre-mapping.png" alt="MITRE mapping"><figcaption>MITRE ATT&CK technique mapping</figcaption></figure>
+</div>
+</section>
+<section>
+<h2 class="section-title">Investigation Recommendations</h2>
+<div class="grid">
+<div class="card"><h3>Secure File Transfer</h3><p>Disable plaintext FTP, migrate to SFTP, and rotate exposed credentials.</p></div>
+<div class="card"><h3>Identity Hardening</h3><p>Enforce MFA, strong unique passwords, account lockout protections, and least privilege.</p></div>
+<div class="card"><h3>Persistence Monitoring</h3><p>Monitor privileged cron modifications and alert on remote script execution.</p></div>
+<div class="card"><h3>Network Monitoring</h3><p>Detect periodic outbound connections and restrict unauthorized egress traffic.</p></div>
+</div>
+</section>
+</main>
+<footer>OPERATION DARKLEAF · DIGITAL FORENSICS INVESTIGATION<br>Educational forensic case study · Evidence-based findings</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Original forensic evidence
+evidence/
+*.pcap
+*.pcapng
+*.img
+*.log
+
+# Original reports and generated documents
+reports/
+*.pdf
+*.odg
+
+# Private analysis and credentials
+analysis/
+
+# Sensitive screenshots
+screenshots/phase1-ftp-credentials.png
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
