@@ -1,48 +1,65 @@
-# Operation DarkLeaf
+# 🛡️ Operation DarkLeaf
 
-## Digital Forensics & Incident Response Investigation
+### Digital Forensics & Incident Response (DFIR) Investigation
 
-Operation DarkLeaf is a cybersecurity investigation project focused on analyzing network traffic, authentication logs, and disk artifacts to reconstruct a suspected security incident.
+🌐 **Live Demo:** https://itspranayjain.github.io/Operation-DarkLeaf/  
+💻 **GitHub:** https://github.com/itspranayjain/Operation-DarkLeaf
 
-## Investigation Scope
+## 📌 About
 
-- Network traffic analysis using Wireshark and TShark
-- Authentication log analysis
-- Disk forensic examination
-- Deleted artifact recovery
-- Attack timeline reconstruction
-- MITRE ATT&CK mapping
-- Risk assessment and remediation recommendations
+Operation DarkLeaf is a practical cybersecurity investigation project focused on network forensics, authentication log analysis, disk forensics, and attack reconstruction.
 
-## Key Findings
+## 🔍 Key Findings
 
-- Three exposed services identified: FTP, SSH, and SMB.
-- Suspicious authentication activity involving multiple usernames.
-- Unauthorized privilege escalation indicators.
-- A suspicious cron-based persistence mechanism.
-- Periodic HTTP communication with suspected command-and-control infrastructure.
-- A deleted staging artifact referencing potentially sensitive files.
+- Identified exposed FTP, SSH, and SMB services.
+- Discovered plaintext FTP credential exposure.
+- Investigated suspicious authentication activity.
+- Identified privilege escalation and cron-based persistence indicators.
+- Analyzed periodic HTTP communication with suspected C2 infrastructure.
+- Recovered a deleted staging artifact.
 
-## Technologies Used
+## 🧰 Tools & Technologies
 
-- Wireshark
-- TShark
+- Wireshark & TShark
 - Linux
-- Digital Forensics
-- Network Forensics
+- Network & Disk Forensics
+- Authentication Log Analysis
 - MITRE ATT&CK
 
-## Project Dashboard
+## 🎯 MITRE ATT&CK Mapping
 
-The interactive investigation dashboard is available through the GitHub Pages deployment.
+T1046 · T1110.001 · T1078 · T1548.003 · T1053.003 · T1071.001
 
-## Evidence and Privacy
+## 📸 Investigation Screenshots
 
-This public repository contains selected, sanitized screenshots and a static dashboard. Original forensic images, packet captures, authentication logs, credentials, and the full investigation report are intentionally excluded.
+![Network Analysis](public/assets/screenshots/phase1-open-ports.png)
 
-All findings should be interpreted in the context of the available evidence. File staging does not independently establish successful data exfiltration.
+![C2 Analysis](public/assets/screenshots/phase1-c2-beaconing.png)
 
-## Author
+![Disk Forensics](public/assets/screenshots/phase3-disk-hash.png)
 
-Pranay Jain  
+![Evidence Correlation](public/assets/screenshots/phase4-evidence-correlation.png)
+
+## 🛡️ Recommendations
+
+- Disable plaintext FTP and rotate exposed credentials.
+- Enforce MFA and least-privilege access.
+- Monitor authentication and privileged activity.
+- Audit cron jobs and outbound network traffic.
+
+## 🔒 Evidence & Privacy
+
+Original forensic images, packet captures, authentication logs, and sensitive investigation materials are excluded from this public repository.
+
+*File staging was identified; successful data exfiltration was not independently established.*
+
+## 👨‍💻 Author
+
+**Pranay Jain**  
 Cybersecurity & Ethical Hacking Enthusiast
+
+[GitHub Profile](https://github.com/itspranayjain)
+
+---
+
+<p align="center">🔍 Investigate. Analyze. Correlate. Secure.</p>
